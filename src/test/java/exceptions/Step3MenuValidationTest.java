@@ -42,8 +42,7 @@ public class Step3MenuValidationTest {
             menu.displayMenuOption(opt);
         }, "Calling displayMenuOption(" + opt + ") must throw InvalidOptionException");
 
-        assertTrue(ex.getMessage().contains("1 and 3") || ex.getMessage().contains("between 1 and 3"),
-                "Exception message must mention that option must be between 1 and 3");
+        assertEquals("The option must be between 1 and 3", ex.getMessage());
     }
 
     @Test
@@ -61,5 +60,17 @@ public class Step3MenuValidationTest {
         assertThrows(InvalidOptionException.class, () -> {
             menu.selectOption(input);
         });
+    }
+
+    @Test
+    @DisplayName("selectOption preserves NumberFormatException as the cause")
+    void testSelectOptionChainsParseFailure() {
+        Menu menu = new Menu();
+
+        InvalidOptionException ex = assertThrows(
+                InvalidOptionException.class,
+                () -> menu.selectOption("abc"));
+
+        assertInstanceOf(NumberFormatException.class, ex.getCause());
     }
 }

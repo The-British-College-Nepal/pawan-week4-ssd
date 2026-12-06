@@ -23,6 +23,14 @@ public class Step2CustomExceptionTest {
     }
 
     @Test
+    @DisplayName("InvalidOptionException supports the no-argument constructor")
+    void testDefaultConstructor() {
+        InvalidOptionException ex = new InvalidOptionException();
+        assertNull(ex.getMessage());
+        assertNull(ex.getCause());
+    }
+
+    @Test
     @DisplayName("InvalidOptionException supports standard constructor with message")
     void testConstructorWithMessage() {
         String msg = "The option must be between 1 and 3";
